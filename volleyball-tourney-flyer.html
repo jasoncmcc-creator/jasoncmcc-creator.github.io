@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pompano Beach Volleyball Tournament</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:    #f5e6c8;
+      --ocean:   #1a6b8a;
+      --deep:    #0d3d52;
+      --orange:  #f07620;
+      --lime:    #c8e640;
+      --white:   #fffdf7;
+      --ink:     #1a1810;
+    }
+
+    body {
+      background: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* ---------- CARD ---------- */
+    .card {
+      background: var(--sand);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.45), 0 0 0 3px var(--orange);
+      animation: rise .6s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes rise {
+      from { opacity:0; transform: translateY(28px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ---------- HEADER ---------- */
+    .header {
+      background: var(--deep);
+      padding: 28px 24px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(240,118,32,.25) 0%, transparent 65%),
+                  radial-gradient(ellipse at 10% 90%, rgba(26,107,138,.5) 0%, transparent 60%);
+    }
+    .header-inner { position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12px;
+      letter-spacing: .12em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      line-height: .95;
+      color: var(--white);
+      letter-spacing: .02em;
+    }
+    .title em {
+      color: var(--lime);
+      font-style: normal;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,253,247,.6);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* wave divider */
+    .wave { display: block; line-height: 0; margin-top: -1px; }
+    .wave svg { width: 100%; }
+
+    /* ---------- BODY ---------- */
+    .body { padding: 8px 20px 20px; }
+
+    /* ---------- INFO ROWS ---------- */
+    .info-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 13px 14px;
+      border-left: 4px solid var(--ocean);
+      transition: border-color .2s, transform .15s;
+    }
+    .info-row:hover { border-left-color: var(--orange); transform: translateX(3px); }
+
+    .icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .info-content {}
+    .info-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--ocean);
+      margin-bottom: 2px;
+    }
+    .info-value {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .info-sub {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* ---------- ACTION BLOCK ---------- */
+    .action-block {
+      background: var(--deep);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .action-block::before {
+      content:'';
+      position:absolute;
+      top:-30px; right:-30px;
+      width:110px; height:110px;
+      border-radius:50%;
+      background: radial-gradient(circle, rgba(240,118,32,.35) 0%, transparent 70%);
+    }
+    .action-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 17px;
+      letter-spacing: .08em;
+      color: var(--orange);
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .action-desc {
+      font-size: 13px;
+      color: rgba(255,253,247,.75);
+      line-height: 1.5;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .action-desc strong { color: var(--lime); }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .03em;
+      transition: transform .15s, box-shadow .15s, filter .15s;
+      position: relative;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(240,118,32,.4);
+      margin-bottom: 8px;
+    }
+    .btn-secondary {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(200,230,64,.3);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      text-align: center;
+      padding: 10px 20px 20px;
+      font-size: 11px;
+      color: #888;
+      letter-spacing: .04em;
+    }
+    .footer span { color: var(--ocean); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-inner">
+        <div class="badge">🎃 HALLOWEEN THEMED · SSOVA</div>
+        <div class="title">POMPANO<br>BEACH <em>4's</em></div>
+        <div class="subtitle">Sand Volleyball Tournament — Oct 25–26, 2025</div>
+      </div>
+    </div>
+
+    <!-- WAVE -->
+    <div class="wave">
+      <svg viewBox="0 0 420 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,0 C70,28 140,0 210,14 C280,28 350,0 420,14 L420,28 L0,28 Z" fill="#f5e6c8"/>
+        <rect x="0" y="0" width="420" height="1" fill="#0d3d52"/>
+      </svg>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+      <div class="info-grid">
+
+        <!-- WHEN -->
+        <div class="info-row">
+          <div class="icon">📅</div>
+          <div class="info-content">
+            <div class="info-label">When</div>
+            <div class="info-value">Sat–Sun, October 25–26, 2025</div>
+            <div class="info-sub">Coed 4's · Sunday · Check-in 8:00–8:30 AM · Play starts 9:00 AM</div>
+          </div>
+        </div>
+
+        <!-- WHERE -->
+        <div class="info-row">
+          <div class="icon">📍</div>
+          <div class="info-content">
+            <div class="info-label">Where</div>
+            <div class="info-value">Pompano Beach Pier</div>
+            <div class="info-sub">Pompano Beach, Florida</div>
+          </div>
+        </div>
+
+        <!-- WHAT -->
+        <div class="info-row">
+          <div class="icon">🏐</div>
+          <div class="info-content">
+            <div class="info-label">What</div>
+            <div class="info-value">SSOVA Men's / Women's / Coed's Tournament</div>
+            <div class="info-sub">AVPAmerica & USA Volleyball sanctioned · 4's division</div>
+          </div>
+        </div>
+
+      </div><!-- /info-grid -->
+
+      <!-- ACTION BLOCK -->
+      <div class="action-block">
+        <div class="action-title">⚡ Action Required — Before We Can Register</div>
+        <div class="action-desc">
+          Each player must hold an active <strong>AVP Silver Membership</strong> for our team to register in the tournament. Get yours at the link below — it only takes a few minutes!
+        </div>
+
+        <a class="btn btn-primary" href="https://members.avp.com/" target="_blank" rel="noopener">
+          🏅 Get AVP Silver Membership
+        </a>
+        <a class="btn btn-secondary" href="https://ssova.volleyballlife.com/event/33592?tab=information" target="_blank" rel="noopener">
+          🔗 Full Tournament Info & Rules
+        </a>
+      </div>
+
+      <!-- FOOTER NOTE -->
+      <div class="footer">
+        Organized by <span>SSOVA</span> · Rain or shine · Questions? Reply to this message 🤙
+      </div>
+
+    </div><!-- /body -->
+  </div><!-- /card -->
+</body>
+</html>
